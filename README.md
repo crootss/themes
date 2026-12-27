@@ -82,9 +82,10 @@ Big picture presentasi biasanya berupa diagram. Semua komponen berikut murni CSS
 | `dg-box`, `dg-label`, `dg-head` | Kotak, label pil (`<g>` berisi `<rect>` + `<text>`; berwarna teks slide supaya kontras di slide terang maupun gelap), isi `<marker>` mata panah. |
 | `bmc` + `bmc-kp`…`bmc-rv` | Business Model Canvas: 9 blok node anak yang bisa di-zoom, posisinya sudah diatur (desktop dan ponsel). |
 | `flow`, `timeline` | Pada `<ol>`: alur berpanah, garis waktu. `flow vertical` = alur ke bawah (di ponsel semua `flow` vertikal). |
+| `layers` | Pada `<ol>`: pelat isometrik bertumpuk untuk arsitektur atau tumpukan teknologi. Warna satu pelat: `--layer`. |
 | `a-draw`, `a-flow`, `a-in`, `a-float`, `a-spin`, `a-pulse`, `a-blink` | Animasi yang hanya berjalan di node aktif (`a-draw` butuh `pathLength="1"`). |
 
-Contoh lengkap ada di `demo/` (slide Diagram, Business Model Canvas, Alur dan waktu, System context, Rich picture, Tabel matriks, Kartu gambar, Alur vertikal) dan di https://crootss.if.co.id/docs/big-picture/.
+Contoh lengkap ada di `demo/` (slide Diagram, Business Model Canvas, Alur dan waktu, System context, Rich picture, Tabel matriks, Kartu gambar, Alur vertikal, Lapisan) dan di https://crootss.if.co.id/docs/big-picture/.
 
 ## Gerak
 
@@ -98,6 +99,7 @@ Tema diberi versi terpisah dari [library crootss](https://github.com/crootss/cro
 
 | themes | crootss |
 | :-- | :-- |
+| v0.7.0 | v0.7.0 |
 | v0.6.1 | v0.6.0 |
 | v0.6.0 | v0.5.0 |
 | v0.5.0, v0.4.0 | v0.4.0 |

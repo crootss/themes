@@ -282,7 +282,9 @@ td:first-child, th:first-child { width: 30%; }
       <g class="dg-label"><rect/><text/></g>. Warna dari currentColor/panel.
    2. .bmc   Business Model Canvas: 9 blok node anak yang bisa di-zoom.
    3. .flow  Alur/proses: <ol class="flow"><li>…</li></ol>.
-   4. .timeline  Garis waktu: <ol class="timeline"><li><b>2026</b> …</li></ol>. */
+   4. .timeline  Garis waktu: <ol class="timeline"><li><b>2026</b> …</li></ol>.
+   5. .layers  Lapisan isometrik (arsitektur, tumpukan teknologi):
+      <ol class="layers"><li><b>Judul</b> penjelasan</li>…</ol>, atas ke bawah. */
 .dg { overflow: visible; }
 .dg text { fill: currentColor; font-family: var(--th-text); }
 .dg-edge { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
@@ -334,6 +336,7 @@ td:first-child, th:first-child { width: 30%; }
 .flow > li {
   position: relative;
   flex: 1;
+  min-width: 0;
   padding: 28px 28px 32px;
   border-radius: calc(var(--th-radius) * 2);
   background: color-mix(in srgb, currentColor 8%, transparent);
@@ -342,7 +345,7 @@ td:first-child, th:first-child { width: 30%; }
   counter-increment: flow;
 }
 .flow > li::before { content: counter(flow, decimal-leading-zero); display: block; margin-bottom: 10px; font: 700 18px var(--th-mono); opacity: .6; }
-.flow > li b { display: block; margin-bottom: 6px; font: var(--th-display-weight) 32px/1.1 var(--th-display); }
+.flow > li b { display: block; margin-bottom: 6px; font: var(--th-display-weight) calc(32px * var(--th-wide))/1.1 var(--th-display); }
 .flow > li:not(:last-child)::after { content: "→"; position: absolute; right: -46px; top: 50%; translate: 0 -50%; font: 700 34px var(--th-text); opacity: .6; }
 /* .flow.vertical: alur ke bawah (di ponsel semua .flow otomatis vertikal) */
 .flow.vertical { flex-direction: column; gap: 40px; }
@@ -353,6 +356,49 @@ td:first-child, th:first-child { width: 30%; }
 .timeline > li { position: relative; padding-top: 44px; border-top: 4px solid color-mix(in srgb, currentColor 30%, transparent); font-size: 24px; line-height: 1.35; }
 .timeline > li::before { content: ""; position: absolute; left: 0; top: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--th-accent); }
 .timeline > li b { display: block; margin-bottom: 6px; font: var(--th-display-weight) 40px/1 var(--th-display); }
+
+/* Lapisan isometrik: pelat bertumpuk dengan teks di sampingnya. Pelatnya 2D
+   (scaleY + rotate), bukan rotateX, supaya teks tetap datar dan tercetak benar. */
+.layers { --plate: 250px; margin: 0; padding: 0; list-style: none; }
+.layers > li {
+  position: relative;
+  min-height: calc(var(--plate) * .46);
+  padding-left: calc(var(--plate) * 1.42 + 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.layers > li b { font: var(--th-display-weight) calc(34px * var(--th-wide))/1.15 var(--th-display); }
+.layers > li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--plate) * .21);
+  top: 50%;
+  width: var(--plate);
+  height: var(--plate);
+  margin-top: calc(var(--plate) * -.5);
+  border-radius: 14px;
+  /* Garis tepi: aksen tema bisa sama dengan warna slide */
+  border: 3px solid color-mix(in srgb, currentColor 40%, var(--layer, var(--th-accent)));
+  background: var(--layer, var(--th-accent));
+  /* Ketebalan pelat: bayangan padat ke arah bawah layar */
+  box-shadow:
+    4px 4px 0 color-mix(in srgb, var(--layer, var(--th-accent)) 72%, #000),
+    8px 8px 0 color-mix(in srgb, var(--layer, var(--th-accent)) 72%, #000),
+    12px 12px 0 color-mix(in srgb, var(--layer, var(--th-accent)) 72%, #000),
+    34px 34px 40px rgba(0, 0, 0, .28);
+  transform: scaleY(.5) rotate(45deg);
+}
+.layers > li:nth-child(1) { z-index: 6; }
+.layers > li:nth-child(2) { z-index: 5; --layer: color-mix(in srgb, var(--th-accent) 78%, var(--on, #888)); }
+.layers > li:nth-child(3) { z-index: 4; --layer: color-mix(in srgb, var(--th-accent) 56%, var(--on, #888)); }
+.layers > li:nth-child(4) { z-index: 3; --layer: color-mix(in srgb, var(--th-accent) 36%, var(--on, #888)); }
+.layers > li:nth-child(5) { z-index: 2; --layer: color-mix(in srgb, var(--th-accent) 20%, var(--on, #888)); }
+
+/* Model 3D (<model-viewer>, lihat croot-model.js) */
+model-viewer { display: block; width: 100%; height: 540px; --poster-color: transparent; background: transparent; }
 
 /* ---------- Animasi (kelas utilitas a-*) ----------
    Hanya berjalan di node aktif (bisa slide, kartu, atau node big picture) dan
@@ -430,6 +476,7 @@ td:first-child, th:first-child { width: 30%; }
 @keyframes th-wobble { 50% { rotate: 6deg; scale: 1.06; } }
 @keyframes th-press { 0%, 14%, 100% { translate: 0 0; } 7% { translate: 0 10px; } }
 @keyframes th-float { 50% { translate: 0 -14px; } }
+@keyframes th-plate { from { opacity: 0; translate: 0 -120px; } }
 @keyframes th-spin { to { rotate: 360deg; } }
 @keyframes th-blink { 50% { opacity: .25; } }
 
@@ -450,6 +497,15 @@ td:first-child, th:first-child { width: 30%; }
 .croot-ready .slide.split.croot-active > div:first-child > :nth-child(n+5) { --th-i: 4; }
 /* Panel kode di kolom kanan split masuk setelah teks */
 .croot-ready .slide.split.croot-active > :nth-child(2) { --th-i: 3; }
+
+/* Pelat lapisan jatuh ke tempatnya: dari bawah ke atas, atau per klik bila
+   tiap <li> adalah fragmen. */
+.croot-ready .croot-active .layers > li:not([data-croot-fragment])::before { animation: th-plate .6s cubic-bezier(.2, .7, .2, 1) calc(var(--croot-speed, 1s) * .5 + (6 - var(--n, 1)) * 110ms) both; }
+.layers > li:nth-child(2) { --n: 2; }
+.layers > li:nth-child(3) { --n: 3; }
+.layers > li:nth-child(4) { --n: 4; }
+.layers > li:nth-child(n+5) { --n: 5; }
+.croot-ready .layers > li[data-croot-fragment]:not(.croot-shown) { translate: 0 -80px; }
 
 /* Gerak kecil yang terus berjalan selama slide tampil */
 .croot-ready .croot-active .sticker { animation: th-wobble 3.2s ease-in-out infinite; }
@@ -501,6 +557,9 @@ td:first-child, th:first-child { width: 30%; }
   .flow { flex-direction: column; gap: 40px; }
   .flow > li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -40px; translate: -50% 0; }
   .timeline { grid-auto-flow: row; gap: 28px; }
+  .layers { --plate: 190px; }
+  .layers > li { padding-left: calc(var(--plate) * 1.42 + 28px); min-height: calc(var(--plate) * .72); }
+  model-viewer { height: 460px; }
   .timeline > li { padding: 0 0 0 44px; border-top: 0; border-left: 4px solid color-mix(in srgb, currentColor 30%, transparent); }
   .timeline > li::before { left: -14px; top: 4px; }
 }
